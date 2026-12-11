@@ -13,16 +13,15 @@
     *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--cream);font-family:'DM Sans','Space Grotesk',sans-serif}.display{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.045em}.noise{background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:8px 8px}.neon-shadow{box-shadow:8px 8px 0 var(--lime)}.pink-shadow{box-shadow:8px 8px 0 var(--pink)}.line{border-color:#f5f0dc2a}.poster{background:linear-gradient(135deg,#30205f 0%,#ff4f9a 52%,#ff7138 100%)}.poster-alt{background:linear-gradient(135deg,#123d51,#d9ff38 125%)}.poster-dark{background:linear-gradient(135deg,#201d1b,#7331a3 70%,#ff7138)}input,select{color:#11110f}.focus-ring:focus{outline:3px solid var(--lime);outline-offset:2px}
   </style>
   <style>
-    .poster-goa{background-image:linear-gradient(90deg,#080a1acc,#080a1a22),url('/images/karan-aujla-goa.png');background-size:cover;background-position:center}
+    .poster-goa{background-image:linear-gradient(90deg,#080a1acc,#080a1a22),url('/images/karan-aujla-live.png');background-size:cover;background-position:center}
     .poster-incubyte{background-image:linear-gradient(90deg,#123d51aa,#123d5111),url('/images/incubyte-future-forum.png');background-size:cover;background-position:center}
-    .poster-mumbai{background-image:linear-gradient(90deg,#081b33aa,#081b3311),url('/images/mumbai-championship.png');background-size:cover;background-position:center}
+    .poster-mumbai{background-image:linear-gradient(90deg,#081b33aa,#081b3311),url('/images/wankhede-match.png');background-size:cover;background-position:center}
     .poster-delhi{background-image:linear-gradient(90deg,#4a1717aa,#4a171711),url('/images/delhi-stage.png');background-size:cover;background-position:center}
     .poster-mun{background-image:linear-gradient(90deg,#0b3b45aa,#0b3b4511),url('/images/bengaluru-mun.png');background-size:cover;background-position:center}
     .poster-ai{background-image:linear-gradient(90deg,#0d3648aa,#0d364811),url('/images/ai-creative-lab.png');background-size:cover;background-position:center}
-    .poster-qawwali{background-image:linear-gradient(90deg,#1b122988,#1b122922),url('/images/nusrat-fateh-tribute.png');background-size:cover;background-position:center}
-    .poster-melody{background-image:linear-gradient(90deg,#10243e88,#10243e22),url('/images/arijit-singh-tribute.png');background-size:cover;background-position:center}
-    .poster-sufi{background-image:linear-gradient(90deg,#123e40aa,#123e4022),url('/images/qawwali-tribute.svg');background-size:cover;background-position:center}
-    .poster-comedy{background-image:linear-gradient(90deg,#2b163aaa,#2b163a22),url('/images/samay-raina-comedy.svg');background-size:cover;background-position:center}
+    .poster-qawwali{background-image:linear-gradient(90deg,#1b122988,#1b122922),url('/images/nusrat-fateh-live.png');background-size:cover;background-position:center}
+    .poster-melody{background-image:linear-gradient(90deg,#10243e88,#10243e22),url('/images/arijit-singh-live.png');background-size:cover;background-position:center}
+    .poster-comedy{background-image:linear-gradient(90deg,#2b163aaa,#2b163a22),url('/images/samay-raina-live.png');background-size:cover;background-position:center}
     .poster-design{background-image:linear-gradient(90deg,#18354a66,#18354a22),url('/images/designing-tomorrow-conference.png');background-size:cover;background-position:center}
   </style>
   <style>
@@ -54,7 +53,7 @@ const dateLabel=value=>new Date(value).toLocaleString([],{dateStyle:'medium',tim
 const posterClass=event=>({
   'INDIA-LIVE-01':'poster-goa','INDIA-LIVE-02':'poster-incubyte','INDIA-LIVE-03':'poster-mumbai','INDIA-LIVE-04':'poster-delhi',
   'BENGALURU-MUN-01':'poster-mun','AI-LIVE-01':'poster-ai','INDIA-MUSIC-01':'poster-qawwali','INDIA-MUSIC-02':'poster-melody',
-  'INDIA-MUSIC-03':'poster-sufi','INDIA-COMEDY-01':'poster-comedy','INDIA-LEARN-01':'poster-design'
+  'INDIA-COMEDY-01':'poster-comedy','INDIA-LEARN-01':'poster-design'
 }[event.code]||'poster');
 
 function Auth({onLogin}){const[mode,setMode]=useState('login'),[form,setForm]=useState({}),[error,setError]=useState('');const set=(key,value)=>setForm({...form,[key]:value});const submit=async event=>{event.preventDefault();setError('');try{const data=await api('/auth/'+mode,{method:'POST',body:form});localStorage.token=data.token;localStorage.user=JSON.stringify(data.user);onLogin(data.user)}catch(error){setError(error.message)}};return <div className="max-w-md mx-auto rounded-2xl bg-[#f5f0dc] text-[#11110f] p-8 shadow-2xl"><p className="text-xs font-bold tracking-[.3em] uppercase">Join the crowd</p><h2 className="display text-5xl mt-2">{mode==='login'?'SIGN IN':'CREATE ACCOUNT'}</h2>{error&&<p className="mt-4 rounded-lg bg-[#ff4f9a] p-3 font-bold">{error}</p>}<form onSubmit={submit} className="mt-6 space-y-3">{mode==='register'&&<input required placeholder="Full name" className="focus-ring w-full rounded-lg p-3" onChange={e=>set('name',e.target.value)}/>}<input required type="email" placeholder="Email" className="focus-ring w-full rounded-lg p-3" onChange={e=>set('email',e.target.value)}/><input required minLength="8" type="password" placeholder="Password (8+ characters)" className="focus-ring w-full rounded-lg p-3" onChange={e=>set('password',e.target.value)}/>{mode==='register'&&<input placeholder="Admin code (optional)" className="focus-ring w-full rounded-lg p-3" onChange={e=>set('admin_code',e.target.value)}/>}<button className="w-full rounded-lg bg-[#11110f] py-3 font-bold text-[#d9ff38]">{mode==='login'?'ENTER BOOKMYSEAT':'CREATE ACCOUNT'}</button></form><button className="mt-5 font-bold underline" onClick={()=>setMode(mode==='login'?'register':'login')}>{mode==='login'?'Need an account? Register':'Already registered? Sign in'}</button></div>}
@@ -94,7 +93,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
     const footer=document.querySelector('footer');
     if(footer) footer.textContent='BOOKMYSEAT // EVENT TICKET BOOKING · Built for the Event Ticket Booking kata';
   });
-  if(window.location.hash==='#partners') setTimeout(()=>document.getElementById('partners')?.scrollIntoView({block:'start'}),1500);
+  if(['#partners','#help'].includes(window.location.hash)) setTimeout(()=>document.querySelector(window.location.hash)?.scrollIntoView({block:'start'}),1500);
 </script>
 </body></html>
 

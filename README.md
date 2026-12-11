@@ -46,6 +46,7 @@ The final submission screenshots are stored in [`docs/screenshots`](docs/screens
 - [Full event lineup](docs/screenshots/06-event-lineup.png)
 - [Company partners](docs/screenshots/07-company-partners.png)
 - [Rails API, tests, and SQLite evidence](docs/screenshots/08-backend-evidence.png)
+- [Help and information](docs/screenshots/09-help-information.png)
 
 Capture the running application at `http://localhost:3000` when making further UI changes and keep these views updated.
 
@@ -67,6 +68,36 @@ Capture the running application at `http://localhost:3000` when making further U
 
 ## My AI Usage
 
-I used OpenAI Codex (GPT-5) to help structure the Rails API, generate initial models/controllers/UI code, design the SQLite schema, and write tests. I reviewed the generated code, adapted it to the repository, and used the test suite to verify the business rules. AI accelerated scaffolding and edge-case discovery while I retained responsibility for design decisions, verification, and cleanup.
+### 1. Architecture and Database Design
+
+- I used AI assistance to help structure the Rails backend and React frontend.
+- I got help with database relationships, API design, and organizing the booking workflow.
+
+### 2. Booking Logic
+
+- I used AI to work through seat availability checks and prevent overbooking.
+- I got suggestions for handling booking cancellations, restoring seats, and managing edge cases.
+
+### 3. Test-Driven Development (TDD)
+
+- I used AI assistance to help write and improve test cases for bookings, authentication, and event management.
+- I took AI assistance while debugging failing tests and checking different scenarios.
+
+### 4. Authentication and Security
+
+- I got help implementing token-based login and admin/user permissions.
+- I used AI to check authorization rules and make sure users could only access their own bookings.
+
+### 5. Debugging and Improvements
+
+- I used AI assistance when I ran into Rails errors, API issues, and validation problems.
+- I got suggestions for simplifying code and improving error handling.
+
+### 6. Final Testing
+
+- I used automated tests to check the main features, including booking, cancellation, and authentication.
+- Final test results: **18 runs, 60 assertions, 0 failures, 0 errors**.
+
+The AI assistant used during this work was Codex. I reviewed, adapted, and tested the resulting implementation myself.
 
 The assessment prompt supplied for this kata is preserved in `prompts/assessment.txt`.

@@ -32,10 +32,6 @@ events = [
     category: 'concert', starts_at: 55.days.from_now, ticket_price: 1999, seats_available: 9000
   },
   {
-    code: 'INDIA-MUSIC-03', name: 'Sufi & Strings — Live in Hyderabad', venue: 'Shilpakala Vedika, Hyderabad',
-    category: 'concert', starts_at: 70.days.from_now, ticket_price: 1499, seats_available: 2800
-  },
-  {
     code: 'INDIA-COMEDY-01', name: 'Samay Raina Comedy Weekend', venue: 'NCPA, Mumbai',
     category: 'theatre', starts_at: 80.days.from_now, ticket_price: 999, seats_available: 1800
   },
@@ -47,6 +43,7 @@ events = [
 
 legacy_forum = Event.find_by(code: 'INCUBYTE-FORUM-01')
 legacy_forum&.update!(code: 'BENGALURU-MUN-01', name: 'Bengaluru MUN', venue: 'Palace Grounds, Bengaluru', ticket_price: 999)
+Event.find_by(code: 'INDIA-MUSIC-03')&.destroy!
 
 events.each do |attributes|
   Event.find_or_initialize_by(code: attributes[:code]).update!(attributes)
