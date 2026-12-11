@@ -1,0 +1,70 @@
+TDD Kata: Event Ticket Booking System
+
+Objective
+The goal of this kata is to design and implement a robust Event Ticket Booking System. The exercise focuses on writing clean, maintainable code and demonstrating test-driven development (TDD). The system should support event management, user authentication, ticket booking, and booking cancellation.
+
+1. Business Rules
+
+• Unique event code: No two events may share an event code. Adding or updating an event with a code that already exists must be rejected with a clear error.
+• Ticket count: The number of tickets must be a whole number of at least 1 and must not exceed the seats available. Invalid requests must be rejected with a clear error, and seats available must not change.
+• No past events: An event whose date and time have already passed cannot be booked.
+• Booking record: Every successful booking must be stored with the user, the event, the number of tickets, the total price (ticket price at the time of booking multiplied by the number of tickets), the date and time of booking, and a status (confirmed or cancelled).
+• Cancellation: Only the user who made a booking can cancel it, and only before the event starts. Cancelling marks the booking as cancelled and returns its tickets to the seats available. A booking cannot be cancelled twice.
+
+2. Frontend Application
+
+You must build a modern, single-page application (SPA) to interact with your backend API.
+
+• Technology: You must use HTML5, CSS3, Tailwind, and React.
+• Functionality:
+  • User registration and login forms.
+  • A dashboard or homepage to display all upcoming events.
+  • Functionality to search and filter events.
+  • A “Book” button on each event that lets the user choose how many tickets to book. The button should be disabled if the event is sold out or has already started.
+  • A “My Bookings” page listing the logged-in user's bookings, with a “Cancel” button on bookings that can still be cancelled.
+  • For Admin Users: forms/UI to add, update, and delete events, and to add seats.
+• Design: This is a chance to show your creativity. The application should be visually appealing, responsive, and provide a great user experience.
+
+3. Expected TDD Approach
+
+Start with tests for the business rules, implement the smallest change required to make each test pass, and refactor while keeping the suite green. Tests should cover both successful workflows and invalid requests, including authorization boundaries and seat-inventory integrity.
+
+4. Process & Technical Guidelines
+
+4.1 Test-Driven Development (TDD)
+Write tests before implementing functionality. The assessment expects to see a clear Red-Green-Refactor pattern in the commit history, especially for backend logic. Aim for high test coverage with meaningful test cases.
+
+4.2 Clean Coding Practices
+Write clean, readable, and maintainable code. Follow SOLID principles and other best practices in software design. Code should be well-documented with meaningful comments and clear naming conventions.
+
+4.3 Git & Version Control
+Use Git for version control. Commit changes frequently with clear, descriptive messages that narrate the development journey.
+
+4.4 AI Usage Policy
+AI tools are encouraged, but usage must be transparent. For every commit where an AI tool was used for generating boilerplate, writing tests, debugging, or similar work, add the AI as a co-author. The README must include a detailed section titled “My AI Usage” describing which tools were used, how they were used, and how AI impacted the workflow. Be prepared to discuss the usage during the interview.
+
+5. Deliverables
+
+• A public Git repository link or Git bundle link.
+• A comprehensive README with a clear explanation of the project.
+• Detailed backend and frontend setup instructions.
+• Screenshots of the final application in action.
+• The mandatory “My AI Usage” section.
+• A test report showing the results of the test suite.
+• Complete AI chat history in a prompts/ folder at the repository root, exactly as exported or saved by the tool. Include every session used on this assessment. Do not summarize, edit, or convert the history. Credentials, personal information, and local file paths may be redacted.
+• Optionally, a deployed application link on Vercel, Netlify, Heroku, AWS, or a similar platform.
+
+6. Fresh Submission and Originality
+
+Start a new repository for this kata. Its first commit must be dated after receiving the assessment. Repositories reused or adapted from earlier Incubyte assessments will be rejected. Plagiarism is strictly forbidden. AI assistance is allowed, but the submitted work must be the candidate’s own work augmented by modern tools.
+
+7. Submission Options
+
+Option 1: Share a public GitHub repository link.
+
+Option 2: Submit a Git bundle. Commit all work, then from the project root run:
+
+git bundle create <your-full-name>.bundle --all
+git bundle verify <your-full-name>.bundle
+
+Upload the verified bundle using the assessment upload link.

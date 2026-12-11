@@ -1,0 +1,16 @@
+default: &default
+  adapter: sqlite3
+  pool: <%= ENV.fetch('RAILS_MAX_THREADS', 5) %>
+  timeout: 5000
+
+development:
+  <<: *default
+  database: <%= ENV.fetch('DB_PATH', 'data/events_development.sqlite3') %>
+
+test:
+  <<: *default
+  database: <%= ENV.fetch('TEST_DB_PATH', 'data/events_test.sqlite3') %>
+
+production:
+  <<: *default
+  database: <%= ENV.fetch('DB_PATH', 'data/events_production.sqlite3') %>

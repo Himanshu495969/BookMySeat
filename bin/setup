@@ -1,0 +1,17 @@
+#!/usr/bin/env ruby
+
+require 'fileutils'
+
+APP_ROOT = File.expand_path('..', __dir__)
+
+def system!(*args)
+  system(*args) || abort("Command failed: #{args.join(' ')}")
+end
+
+Dir.chdir(APP_ROOT) do
+  system('bundle check') || system!('bundle install')
+  system!('bin/rails db:prepare')
+  system!('bin/rails db:seed')
+end
+
+puts 'BookMySeat is ready. Run bundle exec rails server to start it.'

@@ -1,0 +1,19 @@
+{
+  "name": "bookmyseat-ticket-booking",
+  "version": "1.0.0",
+  "description": "TDD event ticket booking system with SQLite, Ruby on Rails and React",
+  "scripts": {
+    "start": "bundle exec rails server",
+    "test": "bundle exec rails test"
+  },
+  "keywords": [
+    "event-booking",
+    "rails",
+    "react",
+    "sqlite",
+    "ticketing"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

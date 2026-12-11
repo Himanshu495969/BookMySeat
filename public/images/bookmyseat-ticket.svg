@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 92" role="img" aria-labelledby="title desc">
+  <title id="title">BookMySeat ticket mark</title>
+  <desc id="desc">A warm ticket illustration with three stars</desc>
+  <path d="M12 19 198 7l10 78L22 89Z" fill="#ead9b1" stroke="#c97891" stroke-width="4"/>
+  <path d="M178 9 198 7l10 78-20 2c5-6 6-13 5-20-1-8-5-13-12-17 6-5 9-13 8-21-1-8-4-14-11-20Z" fill="#f6f7f2" stroke="#c97891" stroke-width="3"/>
+  <path d="M34 24 166 16" stroke="#17324d" stroke-width="3" opacity=".55"/>
+  <text x="39" y="59" fill="#17324d" font-family="Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="2">BOOK</text>
+  <text x="50" y="80" fill="#c97891" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3">MY SEAT</text>
+  <text x="188" y="47" fill="#17324d" font-family="Arial,sans-serif" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(82 188 47)">BMS 2026</text>
+  <g fill="#17324d" transform="translate(109 67)"><path d="m0-7 2.2 4.4 4.8.7-3.5 3.4.8 4.8L0 1l-4.3 2.3.8-4.8L-7-1.9l4.8-.7Z"/><path transform="translate(13 0)" d="m0-7 2.2 4.4 4.8.7-3.5 3.4.8 4.8L0 1l-4.3 2.3.8-4.8L-7-1.9l4.8-.7Z"/><path transform="translate(26 0)" d="m0-7 2.2 4.4 4.8.7-3.5 3.4.8 4.8L0 1l-4.3 2.3.8-4.8L-7-1.9l4.8-.7Z"/></g>
+</svg>

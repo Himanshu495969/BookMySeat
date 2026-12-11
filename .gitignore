@@ -1,0 +1,22 @@
+# Ruby and Rails
+/vendor/bundle/
+/.bundle/
+/log/*
+/tmp/*
+
+# Local environments and generated dependencies
+/.venv/
+/.codex_deps/
+/.mplconfig/
+/node_modules/
+
+# Local databases and SQLite sidecars
+/data/*.db
+/data/*.db-*
+/data/*.sqlite3
+/data/*.sqlite3-*
+
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title">
+  <title id="title">Arijit Singh tribute event artwork</title>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#122641"/><stop offset=".58" stop-color="#456c90"/><stop offset="1" stop-color="#c7d1dc"/></linearGradient></defs>
+  <rect width="1200" height="650" fill="url(#bg)"/><g fill="none" stroke="#e7d29a" stroke-width="5" opacity=".65"><path d="M760 330q110-150 220 0t220 0"/><path d="M760 382q110-150 220 0t220 0"/><path d="M760 434q110-150 220 0t220 0"/></g><circle cx="922" cy="222" r="47" fill="#0d1a2f" opacity=".92"/><path d="M849 480c18-116 40-190 73-235 35 45 57 119 75 235Z" fill="#0d1a2f" opacity=".92"/>
+  <text x="76" y="112" fill="#e7d29a" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="8">BOOKMYSEAT MUSIC SERIES</text><text x="76" y="250" fill="#fff" font-family="Arial,sans-serif" font-size="80" font-weight="800">ARIJIT SINGH</text><text x="80" y="318" fill="#e7d29a" font-family="Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="7">THE MELODY SESSIONS</text><text x="80" y="570" fill="#fff" font-family="Arial,sans-serif" font-size="22" letter-spacing="4">JLN STADIUM · DELHI</text>
+</svg>
