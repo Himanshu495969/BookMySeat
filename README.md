@@ -8,10 +8,12 @@ Requires Ruby 2.6+ and Bundler. Rails is the backend framework; Node is only nee
 
 ```bash
 bundle install
-bundle exec rails db:migrate
-bundle exec rails db:seed
+bin/rails db:prepare
+bin/rails db:seed
 bundle exec rails server
 ```
+
+For a clean checkout, `bin/setup` runs dependency installation, database preparation, and seed loading in one command.
 
 Open http://localhost:3000. Register an account to browse and book events. To create an admin account, use an admin code when registering. The default is `event-admin`; override it with `ADMIN_CODE=my-secret bin/rails server`.
 
@@ -28,7 +30,7 @@ Demo event artwork is stored in `public/images/`: the Incubyte Future Forum bann
 
 ## Test report
 
-Run `bundle exec rails test` for the Rails test suite. The current suite reports 18 runs, 60 assertions, 0 failures, and 0 errors. It covers registration and login, authentication errors, admin authorization, normalized unique codes, duplicate-code updates, model validation, filtered search, booking record persistence, booking seat deduction, invalid ticket validation, overbooking, past events, ownership-protected cancellation, cancellation deadlines, double cancellation, admin seat additions, and seat restoration.
+Run `bundle exec rails test` for the Rails test suite. The current suite reports 18 runs, 62 assertions, 0 failures, and 0 errors. It covers registration and login, authentication errors, admin authorization, normalized unique codes, duplicate-code updates, model validation, filtered search, booking record persistence, booking seat deduction, invalid ticket validation, overbooking, past events, ownership-protected cancellation, cancellation deadlines, double cancellation, admin seat additions, and seat restoration.
 
 The tests are intentionally written around the business rules first: invalid requests assert both the error response and that event seats remain unchanged. Booking tests also verify the user, event, ticket count, total price, timestamp, and status stored for a successful booking.
 
@@ -58,6 +60,14 @@ Capture the running application at `http://localhost:3000` when making further U
 - The booking transaction locks the event row before checking and decrementing seats.
 - The frontend is a React single-page interface styled with Tailwind and CSS, served by Rails from `frontend/index.html`.
 
+## Known assumptions
+
+- SQLite is intentional for this kata so the project can run locally without an external database service.
+- A booking reserves a ticket count rather than a numbered seat; `seats_available` is the inventory source of truth.
+- Payments, email delivery, refunds, and external event-provider integrations are outside the assessment scope.
+- Prices are stored as ticket prices in the local currency and captured on the booking record at booking time.
+- Demo event artwork, partner logos, and event names are sample content and do not represent official endorsements.
+
 ## Submission checklist
 
 - Run `bundle exec rails test` and confirm zero failures.
@@ -68,36 +78,12 @@ Capture the running application at `http://localhost:3000` when making further U
 
 ## My AI Usage
 
-### 1. Architecture and Database Design
+I used Codex as a development assistant while working on this kata. I made the final implementation decisions and ran the application and test suite myself.
 
-- I used AI assistance to help structure the Rails backend and React frontend.
-- I got help with database relationships, API design, and organizing the booking workflow.
-
-### 2. Booking Logic
-
-- I used AI to work through seat availability checks and prevent overbooking.
-- I got suggestions for handling booking cancellations, restoring seats, and managing edge cases.
-
-### 3. Test-Driven Development (TDD)
-
-- I used AI assistance to help write and improve test cases for bookings, authentication, and event management.
-- I took AI assistance while debugging failing tests and checking different scenarios.
-
-### 4. Authentication and Security
-
-- I got help implementing token-based login and admin/user permissions.
-- I used AI to check authorization rules and make sure users could only access their own bookings.
-
-### 5. Debugging and Improvements
-
-- I used AI assistance when I ran into Rails errors, API issues, and validation problems.
-- I got suggestions for simplifying code and improving error handling.
-
-### 6. Final Testing
-
-- I used automated tests to check the main features, including booking, cancellation, and authentication.
-- Final test results: **18 runs, 60 assertions, 0 failures, 0 errors**.
-
-The AI assistant used during this work was Codex. I reviewed, adapted, and tested the resulting implementation myself.
+- For the backend, I used it to discuss the Rails models, relationships, API structure, authentication, and admin permissions.
+- For the booking workflow, I used it to think through seat limits, past events, cancellation, seat restoration, and duplicate event codes.
+- For TDD, I used it to identify edge cases and improve tests around login, search, booking, cancellation, and event administration.
+- During development, I used it to help diagnose Rails, SQLite, Bundler, and frontend issues. I reviewed the suggestions and adapted them to this project rather than copying them blindly.
+- The final test run is **18 runs, 62 assertions, 0 failures, 0 errors**.
 
 The assessment prompt supplied for this kata is preserved in `prompts/assessment.txt`.

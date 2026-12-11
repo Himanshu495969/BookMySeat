@@ -11,10 +11,26 @@ module Api
     end
     def cancel
       user = require_user; return unless user
-      booking = user.bookings.includes(:event).find(params[:id])
-      return render json: { error: 'Booking has already been cancelled' }, status: :bad_request if booking.cancelled?
-      return render json: { error: 'Bookings cannot be cancelled after the event starts' }, status: :bad_request if booking.event.starts_at <= Time.current
-      Booking.transaction { booking.update!(status: :cancelled); booking.event.increment!(:seats_available, booking.tickets) }
+      failure = nil
+
+      Booking.transaction do
+        booking = user.bookings.lock.find(params[:id])
+        event = Event.lock.find(booking.event_id)
+
+        if booking.cancelled?
+          failure = 'Booking has already been cancelled'
+        elsif event.starts_at <= Time.current
+          failure = 'Bookings cannot be cancelled after the event starts'
+        else
+          booking.update!(status: :cancelled)
+          event.update!(seats_available: event.seats_available + booking.tickets)
+        end
+
+        raise ActiveRecord::Rollback if failure
+      end
+
+      return render json: { error: failure }, status: :bad_request if failure
+
       render json: { message: 'Booking cancelled' }
     rescue ActiveRecord::RecordNotFound
       render json: { error: 'Booking not found' }, status: :not_found

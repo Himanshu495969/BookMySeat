@@ -8,7 +8,7 @@ Run it with:
 bundle exec rails test
 ```
 
-Current result: **18 runs, 60 assertions, 0 failures, 0 errors**.
+Current result: **18 runs, 62 assertions, 0 failures, 0 errors**.
 
 ## Rule-to-test traceability
 
