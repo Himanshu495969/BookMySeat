@@ -49,6 +49,7 @@ The final submission screenshots are stored in [`docs/screenshots`](docs/screens
 - [Company partners](docs/screenshots/07-company-partners.png)
 - [Rails API, tests, and SQLite evidence](docs/screenshots/08-backend-evidence.png)
 - [Help and information](docs/screenshots/09-help-information.png)
+- [City selector and home view](docs/screenshots/10-city-selector.png)
 
 Capture the running application at `http://localhost:3000` when making further UI changes and keep these views updated.
 
