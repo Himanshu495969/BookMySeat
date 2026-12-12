@@ -95,7 +95,7 @@ class ApiEventsTest < ActionDispatch::IntegrationTest
   end
 
   test 'admins can add seats' do
-    post "/api/events/#{@event.id}/add_seats", params: { seats: 5 }, headers: auth_headers(@admin)
+    post "/api/events/#{@event.id}/add-seats", params: { seats: 5 }, headers: auth_headers(@admin)
     assert_response :success
     assert_equal 8, @event.reload.seats_available
   end
