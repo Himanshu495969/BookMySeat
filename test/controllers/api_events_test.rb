@@ -15,6 +15,18 @@ class ApiEventsTest < ActionDispatch::IntegrationTest
     assert_response :forbidden
   end
 
+  test 'event listing requires authentication' do
+    get '/api/events'
+
+    assert_response :unauthorized
+  end
+
+  test 'event search requires authentication' do
+    get '/api/events/search', params: { q: 'live' }
+
+    assert_response :unauthorized
+  end
+
   test 'event codes are normalized and must be unique' do
     post '/api/events', params: { code: ' live-1 ', name: 'Duplicate', venue: 'Hall', category: 'theatre', starts_at: 2.weeks.from_now, ticket_price: 10, seats_available: 5 }, headers: auth_headers(@admin)
     assert_response :unprocessable_entity
@@ -102,7 +114,7 @@ class ApiEventsTest < ActionDispatch::IntegrationTest
 
   test 'search supports category and price filters' do
     Event.create!(code: 'THEATRE-1', name: 'Play Night', venue: 'Stage', category: 'theatre', starts_at: 2.weeks.from_now, ticket_price: 80, seats_available: 10)
-    get '/api/events/search', params: { category: 'concert', min_price: 20, max_price: 30 }
+    get '/api/events/search', params: { category: 'concert', min_price: 20, max_price: 30 }, headers: auth_headers(@user)
     assert_response :success
     events = JSON.parse(response.body).fetch('events')
     assert_equal ['LIVE-1'], events.map { |event| event.fetch('code') }
@@ -111,7 +123,7 @@ class ApiEventsTest < ActionDispatch::IntegrationTest
   test 'search supports one query across event name and location' do
     Event.create!(code: 'GOA-1', name: 'Coastal Learning Lab', venue: 'Vagator Grounds, Goa', category: 'conference', starts_at: 2.weeks.from_now, ticket_price: 80, seats_available: 10)
 
-    get '/api/events/search', params: { q: 'goa' }
+    get '/api/events/search', params: { q: 'goa' }, headers: auth_headers(@user)
     assert_response :success
     events = JSON.parse(response.body).fetch('events')
     assert_equal ['GOA-1'], events.map { |event| event.fetch('code') }
