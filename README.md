@@ -59,7 +59,7 @@ Capture the running application at `http://localhost:3000` when making further U
 - SQLite provides a small, reproducible local persistence layer for the kata.
 - Database constraints and model validations enforce event-code uniqueness and valid event data.
 - The booking transaction locks the event row before checking and decrementing seats.
-- The frontend is a React single-page interface styled with Tailwind and CSS, served by Rails from `frontend/index.html`.
+- The frontend is a React single-page interface styled with Tailwind and CSS. `frontend/index.html` is the HTML shell, while `frontend/app.jsx`, `frontend/styles.css`, and `frontend/site.js` keep the UI logic, styling, and browser enhancements easy to review. Rails serves these files safely alongside the shell.
 
 ## Submission checklist
 

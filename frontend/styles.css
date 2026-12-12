@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{--ink:#11110f;--lime:#d9ff38;--pink:#ff4f9a;--orange:#ff7138;--cream:#f5f0dc}
+    *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--cream);font-family:'DM Sans','Space Grotesk',sans-serif}.display{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.045em}.noise{background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:8px 8px}.neon-shadow{box-shadow:8px 8px 0 var(--lime)}.pink-shadow{box-shadow:8px 8px 0 var(--pink)}.line{border-color:#f5f0dc2a}.poster{background:linear-gradient(135deg,#30205f 0%,#ff4f9a 52%,#ff7138 100%)}.poster-alt{background:linear-gradient(135deg,#123d51,#d9ff38 125%)}.poster-dark{background:linear-gradient(135deg,#201d1b,#7331a3 70%,#ff7138)}input,select{color:#11110f}.focus-ring:focus{outline:3px solid var(--lime);outline-offset:2px}.brand-word{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:.08em;color:#17324d}
+
+.poster-goa{background-image:linear-gradient(90deg,#080a1acc,#080a1a22),url('/images/karan-aujla-goa.png');background-size:cover;background-position:center}
+    .poster-incubyte{background-image:linear-gradient(90deg,#123d51aa,#123d5111),url('/images/incubyte-future-forum.png');background-size:cover;background-position:center}
+    .poster-mumbai{background-image:linear-gradient(90deg,#081b33aa,#081b3311),url('/images/mumbai-championship.png');background-size:cover;background-position:center}
+    .poster-delhi{background-image:linear-gradient(90deg,#4a1717aa,#4a171711),url('/images/delhi-stage.png');background-size:cover;background-position:center}
+    .poster-mun{background-image:linear-gradient(90deg,#0b3b45aa,#0b3b4511),url('/images/bengaluru-mun.png');background-size:cover;background-position:center}
+    .poster-ai{background-image:linear-gradient(90deg,#0d3648aa,#0d364811),url('/images/ai-creative-lab.png');background-size:cover;background-position:center}
+    .poster-qawwali{background-image:linear-gradient(90deg,#1b122988,#1b122922),url('/images/nusrat-fateh-tribute.png');background-size:cover;background-position:center}
+    .poster-melody{background-image:linear-gradient(90deg,#10243e88,#10243e22),url('/images/arijit-singh-tribute.png');background-size:cover;background-position:center}
+    .poster-sufi{background-image:linear-gradient(90deg,#123e40aa,#123e4022),url('/images/qawwali-tribute.svg');background-size:cover;background-position:center}
+    .poster-comedy{background-image:linear-gradient(90deg,#2b163aaa,#2b163a22),url('/images/samay-raina-comedy.png');background-size:cover;background-position:center}
+    .poster-design{background-image:linear-gradient(90deg,#18354a66,#18354a22),url('/images/designing-tomorrow-conference.png');background-size:cover;background-position:center}
+
+:root{--ink:#17324d;--lime:#c9dda1;--pink:#c97891;--orange:#d28c6b;--cream:#f6f7f2}
+    .sponsor-logo{width:100%;height:100%;max-height:none;max-width:none;object-fit:contain;padding:1.25rem;border-radius:50%;background:#fff}
