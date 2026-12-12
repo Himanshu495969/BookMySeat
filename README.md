@@ -36,20 +36,19 @@ The complete rule-to-test traceability matrix is in [`docs/tdd-evidence.md`](doc
 
 ## Screenshots
 
-The final submission screenshots are stored in [`docs/screenshots`](docs/screenshots). They are screen-sized, focused captures rather than full-page scroll dumps:
+The final application screenshots are stored in [`docs/screenshots`](docs/screenshots). They are ordered by the user journey, use descriptive filenames, and reuse the existing captures. The login capture has its credential field redacted.
 
-- [Login](docs/screenshots/01-login.png)
-- [Event search and filters](docs/screenshots/02-event-search.png)
-- [Booking confirmation and cancellation states](docs/screenshots/03-booking.png)
-- [Booking and cancellation states (same capture)](docs/screenshots/04-cancellation.png)
-- [Admin console](docs/screenshots/05-admin-console.png)
-- [Homepage search and educational recommendations](docs/screenshots/09-homepage-search-and-education.png)
-- [Company partners](docs/screenshots/07-company-partners.png)
-- [Rails API, tests, and SQLite evidence](docs/screenshots/08-backend-evidence.png)
-- [Event detail, description, and reviews](docs/screenshots/11-event-detail-and-reviews.png)
-- [Movie detail, rating, and reviews](docs/screenshots/12-movie-detail-and-reviews.png)
-- [Company partners (same view as screenshot 7)](docs/screenshots/13-company-partners-and-help.png)
-- [Event lineup and booking states](docs/screenshots/15-event-lineup-and-bookings.png)
+1. [Login](docs/screenshots/01-login.png)
+2. [Event search and filters](docs/screenshots/02-event-search-and-filters.png)
+3. [Booking and cancellation](docs/screenshots/03-booking-and-cancellation.png)
+4. [Homepage search and educational recommendations](docs/screenshots/04-homepage-search-and-education.png)
+5. [Admin console](docs/screenshots/05-admin-console.png)
+6. [Company partners and help](docs/screenshots/06-company-partners-and-help.png)
+7. [Rails API, tests, and SQLite evidence](docs/screenshots/07-backend-evidence.png)
+8. [Event detail, description, and reviews](docs/screenshots/08-event-detail-and-reviews.png)
+9. [Movie detail, rating, and reviews](docs/screenshots/09-movie-detail-and-reviews.png)
+10. [Help and information](docs/screenshots/10-help-information.png)
+11. [Event lineup and booking states](docs/screenshots/11-event-lineup-and-bookings.png)
 
 Capture the running application at `http://localhost:3000` when making further UI changes and keep these views updated.
 
