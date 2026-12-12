@@ -41,17 +41,15 @@ The final submission screenshots are stored in [`docs/screenshots`](docs/screens
 - [Login](docs/screenshots/01-login.png)
 - [Event search and filters](docs/screenshots/02-event-search.png)
 - [Booking confirmation and cancellation states](docs/screenshots/03-booking.png)
+- [Homepage search and educational recommendations](docs/screenshots/09-homepage-search-and-education.png)
 - [Booking and cancellation states (same capture)](docs/screenshots/04-cancellation.png)
 - [Admin console](docs/screenshots/05-admin-console.png)
 - [Event lineup and booking states](docs/screenshots/06-event-lineup.png)
 - [Company partners](docs/screenshots/07-company-partners.png)
 - [Rails API, tests, and SQLite evidence](docs/screenshots/08-backend-evidence.png)
-- [Homepage search and educational recommendations](docs/screenshots/09-homepage-search-and-education.png)
-- [Recommended movies, sports, and events](docs/screenshots/10-recommended-movies-sports-events.png)
 - [Event detail, description, and reviews](docs/screenshots/11-event-detail-and-reviews.png)
 - [Movie detail, rating, and reviews](docs/screenshots/12-movie-detail-and-reviews.png)
 - [Company partners (same view as screenshot 7)](docs/screenshots/13-company-partners-and-help.png)
-- [Incubyte-first homepage carousel](docs/screenshots/14-homepage-incubyte-carousel.png)
 - [Event lineup and booking states](docs/screenshots/15-event-lineup-and-bookings.png)
 
 Capture the running application at `http://localhost:3000` when making further UI changes and keep these views updated.
