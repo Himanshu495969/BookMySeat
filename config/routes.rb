@@ -13,6 +13,7 @@ Rails.application.routes.draw do
       member do
         post :book
         post :add_seats
+        post 'add-seats', to: 'events#add_seats'
       end
     end
     resources :bookings, only: [] do
