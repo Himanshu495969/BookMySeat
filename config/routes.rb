@@ -12,7 +12,6 @@ Rails.application.routes.draw do
       collection { get :search }
       member do
         post :book
-        post :add_seats
         post 'add-seats', to: 'events#add_seats'
       end
     end

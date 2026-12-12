@@ -15,7 +15,7 @@ bundle exec rails server
 
 Open http://localhost:3000. Register an account to browse and book events. To create an admin account, use an admin code when registering. The default is `event-admin`; override it with `ADMIN_CODE=my-secret bin/rails server`.
 
-The API is available under `/api`: authentication, upcoming-event search, admin event CRUD, seat additions, booking, current-user bookings, and cancellation are implemented. Data is persisted in SQLite under `data/`.
+The API is available under `/api`: authentication, authenticated upcoming-event search, admin event CRUD, seat additions, booking, current-user bookings, and cancellation are implemented. Data is persisted in SQLite under `data/`.
 
 The frontend includes responsive event cards, name/venue/category/date/price filters, sold-out and started-event protection, bookings and cancellation, plus a backstage admin console for publishing, editing, deleting, and adding seats to events.
 
@@ -28,7 +28,7 @@ Demo event artwork is stored in `public/images/`: the Incubyte Future Forum bann
 
 ## Test report
 
-Run `bundle exec rails test` for the Rails test suite. The current suite reports 18 runs, 60 assertions, 0 failures, and 0 errors. It covers registration and login, authentication errors, admin authorization, normalized unique codes, duplicate-code updates, model validation, filtered search, booking record persistence, booking seat deduction, invalid ticket validation, overbooking, past events, ownership-protected cancellation, cancellation deadlines, double cancellation, admin seat additions, and seat restoration.
+Run `bundle exec rails test` for the Rails test suite. The current suite reports 20 runs, 62 assertions, 0 failures, and 0 errors. It covers registration and login, authentication errors, protected event listing and search, admin authorization, normalized unique codes, duplicate-code updates, model validation, filtered search, booking record persistence, booking seat deduction, invalid ticket validation, overbooking, past events, ownership-protected cancellation, cancellation deadlines, double cancellation, admin seat additions, and seat restoration.
 
 The tests are intentionally written around the business rules first: invalid requests assert both the error response and that event seats remain unchanged. Booking tests also verify the user, event, ticket count, total price, timestamp, and status stored for a successful booking.
 

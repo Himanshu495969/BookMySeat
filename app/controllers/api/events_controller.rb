@@ -1,5 +1,6 @@
 module Api
   class EventsController < ApplicationController
+    before_action :require_user, only: %i[index search]
     before_action :require_admin, only: %i[create update destroy add_seats]
 
     def index
